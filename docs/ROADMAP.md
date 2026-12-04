@@ -26,17 +26,19 @@ Stagorix is the open-source video engine of **Stariance**, a growth studio for b
 | MVP phase | Dates (est.) | Stagorix tasks | New work |
 | --- | --- | --- | --- |
 | 0 · Hygiene | before A | — | Secret scanning, attribution check, `ASSETS.md`, dependency license check (done in CI); branch protection and GitHub push protection (owner, repository settings) (S) |
-| A · Engine bridge | 23–29 Nov | 3.6 | `Edit` composition (edit plan + footage + cuts + captions → video); aspect ratio as a parameter; renderer interface; time measurement |
-| B · Brand core | 30 Nov–6 Dec | 4.1, 4.3, 8.1 | Profile = personality → style → pack; looks become styles; rule-based edit v0 |
-| C · Brain + assembly | 7–13 Dec | 5.1, 5.5, 5.6, 6.1 | Multi-clip assembly (order, best take, audio/colour matching) |
+| A · Engine bridge | 23–29 Nov | 3.6 | `Edit` composition (edit plan + footage + cuts + captions → video); aspect ratio as a parameter; renderer interface; time measurement; cut candidates snap to sentence ends and pauses |
+| B · Brand core | 30 Nov–6 Dec | 4.1, 4.3, 8.1 | Profile = personality → style → pack, at most five required fields (name, offer, audience, main goal, channels); looks become styles; distinctive-asset palette with a maturity stage (building → established); rule-based edit v0 |
+| C · Brain + assembly | 7–13 Dec | 5.1, 5.5, 5.6, 6.1 | Multi-clip assembly (order, best take, audio/colour matching); run logs and an edit-rate-before-approval metric; a sources footnote on every recommendation (`references.yaml`) |
 | D · Format range | 14–20 Dec | 8.2, 8.4 | 16:9 (three base layouts first, own safe area), cover image (strongest settled frame, also placed at frame 0), share text (1–3 sentences) |
-| E · App layer | 21–27 Dec | 4.2, 6.2–6.4 | In `apps/stariance/`: wizard, pack recommendation, approval, preview, before/after, basic Insight |
-| F · Quality and release | 28–31 Dec | 4.6, 8.5, 12.1 | First pack set (~10 styles), 12 format cards, quality gates v1 with a quality report, Docker install, demo |
-| R · Research (parallel) | 30 Nov–20 Dec | 5.8 (narrowed) | 12 format cards with data, brand growth rules |
+| E · App layer | 21–27 Dec | 4.2, 6.2–6.4 | In `apps/stariance/`: wizard, foundation checklist with a rule-based competency check (gaps never block the first video: no logo → distinctive-asset picker with a wordmark in a bundled font; unclear audience → three past-behaviour questions that yield category entry points), pack recommendation, approval, phone-size preview, before/after, progress bar, empty states, basic Insight; each flow passes an owner experience test before release |
+| F · Quality and release | 28–31 Dec | 4.6, 8.5, 12.1 | First pack set (~10 styles), 12 format cards, 12 pattern cards (no brand names), brand consistency score v0, quality gates v1 with a quality report (safe area, face, overlap, first frame, numbers, audio spot check), Docker install, demo |
+| R · Research (parallel) | 30 Nov–20 Dec | 5.8 (narrowed) | 12 format cards with data, 12 pattern cards, brand growth rules; pilot with 3–5 brands (Wizard-of-Oz, five-question interviews) |
 
 Later: 3.5b, 4.4, phase 7, 9, 10, 11, 13. Dropped from the MVP: news agents 5.2–5.4. The counts under Option targets are upper bounds for later releases, not goals: the MVP aims at quality (12 core formats, about 10 crafted styles).
 
 Ideas from the source review (project docs, not scheduled): plan file with storyboard timings and beat-aligned cuts, sound metadata for automatic sound choice (brightness, high-frequency risk, transient), music beat analysis, model router with a semantic cache, trend research for Insight, a product or site launch pack.
+
+Growth knowledge layer after the MVP (guardrails in DECISIONS 2026-11-23): pattern cards that name leading brands (sector, personality fit, evidence level, source) and trend signals behind a `TrendSource` adapter (v1: Google Trends API once the alpha is granted, Pinterest Trends, Amazon Brand Analytics for a connected brand; link-out: TikTok Creative Center, Meta Ad Library, YouTube most-popular chart). The MVP ships only the light parts listed in phases C, E and F.
 
 ## Milestones
 
@@ -140,7 +142,7 @@ After the option review gate, requests stay open for good: each wish becomes a n
 - [ ] 5.2 Scout + deduplication (C), source list (S)
 - [ ] 5.3 Scorer (C), score approval on 20 samples (S)
 - [ ] 5.4 Writer + verify/rewrite loop (C), tone approval (S)
-- [ ] 5.5 Editor agent (edit plan) (C); free-text feedback ("too many zooms") becomes a proposed profile change, applied only after approval
+- [ ] 5.5 Editor agent (edit plan) (C); free-text feedback ("too many zooms") becomes a proposed profile change, applied only after approval; the brand's own approved plans are retrieved as examples (per brand, local, can be cleared or turned off)
 - [ ] 5.6 Visual QA agent (`qa-frames`) with a scoring rubric (C)
 - [ ] 5.7 Project skills: `edit-raw-video`, `news-short`, `extract-style`, `qa-frames` (C)
 - [ ] 5.8 Format library: 12 core formats as cards (structure, hook, sample videos, sources), more later (C), approval (S)
@@ -154,6 +156,7 @@ After the option review gate, requests stay open for good: each wish becomes a n
 - [ ] 6.5 Optional Notion sync + mobile notifications (C)
 - [ ] 6.6 Optional Langfuse connection (C)
 - [ ] 6.7 Interface in Turkish and English (i18n; one translation file per language), chosen separately from content language (C)
+- [ ] 6.8 Expert request after the MVP: export a project package with consent, the expert returns a checked plan, the user approves; an accepted result can become a brand style (C)
 
 ## Phase 7 — Asset layer
 
@@ -195,7 +198,7 @@ After the option review gate, requests stay open for good: each wish becomes a n
 
 ## Phase 12 — Open source and CV
 
-- [ ] 12.0 Gate: macOS install test from 2.8 passes (S); renderer review: Remotion license for companies vs. HyperFrames (Apache-2.0) maturity, decide whether to add or switch (C)
+- [ ] 12.0 Gate: macOS install test from 2.8 passes (S); renderer study (DECISIONS 2026-11-23): layered hybrid vs. Revideo vs. HyperFrames against the Remotion company license, decide whether to add or switch (C)
 - [ ] 12.1 README, screenshots, demo GIF (C, GIF S)
 - [ ] 12.2 Scoring evaluation report (C)
 - [ ] 12.3 DaVinci export, optional (C)
@@ -207,3 +210,23 @@ After the option review gate, requests stay open for good: each wish becomes a n
 - [ ] 13.2 macOS and Windows CI run the native install step for step, then structural golden checks (C)
 - [ ] 13.3 Desktop app with a setup wizard on the same core as the CLI (C)
 - [ ] 13.4 Real install test on each OS (S)
+
+## Open items and known issues
+
+Carried over from the archived master plan v4.2 (`docs/archive/stagorix-master-plan-v4.2-tr.md`, Turkish, Oct 2026); this list is the current one.
+
+**Open items**
+- [ ] Name check before public launch: TÜRKPATENT, WIPO, EUIPO, USPTO for "Stariance" and "Stagorix" (classes 9, 35, 41, 42), plus close roots (STARIAN, STARIA) (S)
+- [ ] Domains and social handles for both names (S)
+- [ ] Flub thresholds re-measured with 1–2 videos from a different speaker (S)
+- [ ] A real person's footage for the showcase, with consent (S)
+- [ ] Listen through the sound library (`stagorix sounds reel`) and keep or drop each sound by ear (S)
+
+**Known issues**
+- 9:16 render is slow on CPU (36 s showcase ≈ 5 min); draft render in 3.6 addresses previews
+- English terms inside Turkish speech are misrecognized; filler hints arrive with 4.1
+- Fillers glued to a word ("ııı") are not caught (4.1)
+- Person matte misses fingertips; a light halo shows around hair with background blur (clear in the draft matte, faint in the final one)
+- The final matte decodes long videos from the start; add seeking
+- Motion-rule numbers and sound vs. speech balance are starting values, to be tuned with real edits (3.6, 8.1) and retention data (11.4)
+- Sound choices were made by measurement; the final call is by ear, and part of the Kenney set sounds game-like
