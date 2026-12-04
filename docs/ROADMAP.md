@@ -209,3 +209,23 @@ After the option review gate, requests stay open for good: each wish becomes a n
 - [ ] 13.2 macOS and Windows CI run the native install step for step, then structural golden checks (C)
 - [ ] 13.3 Desktop app with a setup wizard on the same core as the CLI (C)
 - [ ] 13.4 Real install test on each OS (S)
+
+## Open items and known issues
+
+Carried over from the archived master plan v4.2 (`docs/archive/stagorix-master-plan-v4.2-tr.md`, Turkish, Oct 2026); this list is the current one.
+
+**Open items**
+- [ ] Name check before public launch: TÜRKPATENT, WIPO, EUIPO, USPTO for "Stariance" and "Stagorix" (classes 9, 35, 41, 42), plus close roots (STARIAN, STARIA) (S)
+- [ ] Domains and social handles for both names (S)
+- [ ] Flub thresholds re-measured with 1–2 videos from a different speaker (S)
+- [ ] A real person's footage for the showcase, with consent (S)
+- [ ] Listen through the sound library (`stagorix sounds reel`) and keep or drop each sound by ear (S)
+
+**Known issues**
+- 9:16 render is slow on CPU (36 s showcase ≈ 5 min); draft render in 3.6 addresses previews
+- English terms inside Turkish speech are misrecognized; filler hints arrive with 4.1
+- Fillers glued to a word ("ııı") are not caught (4.1)
+- Person matte misses fingertips; a light halo shows around hair with background blur (clear in the draft matte, faint in the final one)
+- The final matte decodes long videos from the start; add seeking
+- Motion-rule numbers and sound vs. speech balance are starting values, to be tuned with real edits (3.6, 8.1) and retention data (11.4)
+- Sound choices were made by measurement; the final call is by ear, and part of the Kenney set sounds game-like
