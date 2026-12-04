@@ -31,7 +31,7 @@ Stagorix is the open-source video engine of **Stariance**, a growth studio for b
 | C · Brain + assembly | 7–13 Dec | 5.1, 5.5, 5.6, 6.1 | Multi-clip assembly (order, best take, audio/colour matching); run logs and an edit-rate-before-approval metric; a sources footnote on every recommendation (`references.yaml`) |
 | D · Format range | 14–20 Dec | 8.2, 8.4 | 16:9 (three base layouts first, own safe area), cover image (strongest settled frame, also placed at frame 0), share text (1–3 sentences) |
 | E · App layer | 21–27 Dec | 4.2, 6.2–6.4 | In `apps/stariance/`: wizard, foundation checklist with a rule-based competency check (gaps never block the first video: no logo → distinctive-asset picker with a wordmark in a bundled font; unclear audience → three past-behaviour questions that yield category entry points), pack recommendation, approval, phone-size preview, before/after, progress bar, empty states, basic Insight; each flow passes an owner experience test before release |
-| F · Quality and release | 28–31 Dec | 4.6, 8.5, 12.1 | First pack set (~10 styles), 12 format cards, 12 pattern cards (no brand names), brand consistency score v0, quality gates v1 with a quality report, Docker install, demo |
+| F · Quality and release | 28–31 Dec | 4.6, 8.5, 12.1 | First pack set (~10 styles), 12 format cards, 12 pattern cards (no brand names), brand consistency score v0, quality gates v1 with a quality report (safe area, face, overlap, first frame, numbers, audio spot check), Docker install, demo |
 | R · Research (parallel) | 30 Nov–20 Dec | 5.8 (narrowed) | 12 format cards with data, 12 pattern cards, brand growth rules; pilot with 3–5 brands (Wizard-of-Oz, five-question interviews) |
 
 Later: 3.5b, 4.4, phase 7, 9, 10, 11, 13. Dropped from the MVP: news agents 5.2–5.4. The counts under Option targets are upper bounds for later releases, not goals: the MVP aims at quality (12 core formats, about 10 crafted styles).
@@ -142,7 +142,7 @@ After the option review gate, requests stay open for good: each wish becomes a n
 - [ ] 5.2 Scout + deduplication (C), source list (S)
 - [ ] 5.3 Scorer (C), score approval on 20 samples (S)
 - [ ] 5.4 Writer + verify/rewrite loop (C), tone approval (S)
-- [ ] 5.5 Editor agent (edit plan) (C); free-text feedback ("too many zooms") becomes a proposed profile change, applied only after approval
+- [ ] 5.5 Editor agent (edit plan) (C); free-text feedback ("too many zooms") becomes a proposed profile change, applied only after approval; the brand's own approved plans are retrieved as examples (per brand, local, can be cleared or turned off)
 - [ ] 5.6 Visual QA agent (`qa-frames`) with a scoring rubric (C)
 - [ ] 5.7 Project skills: `edit-raw-video`, `news-short`, `extract-style`, `qa-frames` (C)
 - [ ] 5.8 Format library: 12 core formats as cards (structure, hook, sample videos, sources), more later (C), approval (S)
@@ -156,6 +156,7 @@ After the option review gate, requests stay open for good: each wish becomes a n
 - [ ] 6.5 Optional Notion sync + mobile notifications (C)
 - [ ] 6.6 Optional Langfuse connection (C)
 - [ ] 6.7 Interface in Turkish and English (i18n; one translation file per language), chosen separately from content language (C)
+- [ ] 6.8 Expert request after the MVP: export a project package with consent, the expert returns a checked plan, the user approves; an accepted result can become a brand style (C)
 
 ## Phase 7 — Asset layer
 
