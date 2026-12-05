@@ -21,18 +21,18 @@ Source of truth for progress. 12 phases after Phase 0. Tags: **(S)** = owner tas
 
 ## Stariance MVP alignment (November 2026)
 
-Stagorix is the open-source video engine of **Stariance**, a growth studio for brands and creators. Both live in this monorepo: the engine in `packages/stagorix/`, the app layer in `apps/stariance/`. The Stariance MVP (target: 31 December 2026) reorders this roadmap as below. Phase numbers stay; this table decides what is built now.
+Stagorix is the open-source video engine of **Stariance**, a growth studio for brands and creators. Both live in this monorepo: the engine in `packages/stagorix/`, the app layer in `apps/stariance/`. The Stariance MVP (target: by 31 December 2026; phases follow this order, without interim dates) reorders this roadmap as below. Phase numbers stay; this table decides what is built now.
 
-| MVP phase | Dates (est.) | Stagorix tasks | New work |
-| --- | --- | --- | --- |
-| 0 · Hygiene | before A | — | Secret scanning, attribution check, `ASSETS.md`, dependency license check (done in CI); branch protection and GitHub push protection (owner, repository settings) (S) |
-| A · Engine bridge ✅ (cut snapping open) | 23–29 Nov | 3.6 | `Edit` composition (edit plan + footage + cuts + captions → video); aspect ratio as a parameter; renderer interface; time measurement; cut candidates snap to sentence ends and pauses |
-| B · Brand core | 30 Nov–6 Dec | 4.1, 4.3, 8.1 | Profile = personality → style → pack, at most five required fields (name, offer, audience, main goal, channels); looks become styles; distinctive-asset palette with a maturity stage (building → established); rule-based edit v0 |
-| C · Brain + assembly | 7–13 Dec | 5.1, 5.5, 5.6, 6.1 | Multi-clip assembly (order, best take, audio/colour matching); run logs and an edit-rate-before-approval metric; a sources footnote on every recommendation (`references.yaml`) |
-| D · Format range | 14–20 Dec | 8.2, 8.4 | 16:9 (three base layouts first, own safe area), cover image (strongest settled frame, also placed at frame 0), share text (1–3 sentences) |
-| E · App layer | 21–27 Dec | 4.2, 6.2–6.4 | In `apps/stariance/`: wizard, foundation checklist with a rule-based competency check (gaps never block the first video: no logo → distinctive-asset picker with a wordmark in a bundled font; unclear audience → three past-behaviour questions that yield category entry points), pack recommendation, approval, phone-size preview, before/after, progress bar, empty states, basic Insight; each flow passes an owner experience test before release |
-| F · Quality and release | 28–31 Dec | 4.6, 8.5, 12.1 | First pack set (~10 styles), 12 format cards, 12 pattern cards (no brand names), brand consistency score v0, quality gates v1 with a quality report (safe area, face, overlap, first frame, numbers, audio spot check), Docker install, demo |
-| R · Research (parallel) | 30 Nov–20 Dec | 5.8 (narrowed) | 12 format cards with data, 12 pattern cards, brand growth rules; pilot with 3–5 brands (Wizard-of-Oz, five-question interviews) |
+| MVP phase | Stagorix tasks | New work |
+| --- | --- | --- |
+| 0 · Hygiene ✅ | — | Secret scanning, attribution check, `ASSETS.md`, dependency license check (done in CI); branch protection and GitHub push protection (owner, repository settings) (S) |
+| A · Engine bridge ✅ (cut snapping open) | 3.6 | `Edit` composition (edit plan + footage + cuts + captions → video); aspect ratio as a parameter; renderer interface; time measurement; cut candidates snap to sentence ends and pauses |
+| B · Brand core | 4.1, 4.3, 8.1 | Profile = personality → style → pack, at most five required fields (name, offer, audience, main goal, channels); looks become styles; distinctive-asset palette with a maturity stage (building → established); rule-based edit v0 |
+| C · Brain + assembly | 5.1, 5.5, 5.6, 6.1 | Multi-clip assembly (order, best take, audio/colour matching); run logs and an edit-rate-before-approval metric; a sources footnote on every recommendation (`references.yaml`) |
+| D · Format range | 8.2, 8.4 | 16:9 (three base layouts first, own safe area), cover image (strongest settled frame, also placed at frame 0), share text (1–3 sentences) |
+| E · App layer | 4.2, 6.2–6.4 | In `apps/stariance/`: wizard, foundation checklist with a rule-based competency check (gaps never block the first video: no logo → distinctive-asset picker with a wordmark in a bundled font; unclear audience → three past-behaviour questions that yield category entry points), pack recommendation, approval, phone-size preview, before/after, progress bar, empty states, basic Insight; each flow passes an owner experience test before release |
+| F · Quality and release | 4.6, 8.5, 12.1 | First pack set (~10 styles), 12 format cards, 12 pattern cards (no brand names), brand consistency score v0, quality gates v1 with a quality report (safe area, face, overlap, first frame, numbers, audio spot check), Docker install, demo |
+| R · Research (parallel) | 5.8 (narrowed) | 12 format cards with data, 12 pattern cards, brand growth rules; pilot with 3–5 brands (Wizard-of-Oz, five-question interviews) |
 
 Later: 3.5b, 4.4, phase 7, 9, 10, 11, 13. Dropped from the MVP: news agents 5.2–5.4. The counts under Option targets are upper bounds for later releases, not goals: the MVP aims at quality (12 core formats, about 10 crafted styles).
 
