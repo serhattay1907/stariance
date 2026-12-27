@@ -40,7 +40,10 @@ def find(text: str) -> list[str]:
 
 def check_commits(rev_range: str) -> list[str]:
     out = subprocess.run(
-        ["git", "log", "--format=%H%x00%B%x01", rev_range], capture_output=True, text=True, check=True
+        ["git", "log", "--format=%H%x00%an <%ae>%n%cn <%ce>%n%B%x01", rev_range],
+        capture_output=True,
+        text=True,
+        check=True,
     ).stdout
     problems = []
     for entry in filter(None, (e.strip() for e in out.split("\x01"))):
