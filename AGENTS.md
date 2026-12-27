@@ -5,7 +5,7 @@ Stariance is an AI-powered growth studio for brands and creators: research, pack
 ## Layout
 - `packages/stagorix/`: video engine (MIT). Python 3.12 + uv, Remotion in `render/`, Docker.
 - `apps/stariance/`: app layer (brand wizard, pack recommendation, plan approval, preview, Insight, panel). Built in MVP phase E.
-- `docs/`: source of truth. Read `ROADMAP.md` ("Stariance MVP alignment") and `DECISIONS.md` first, then `ARCHITECTURE.md`, `MOTION.md`, `CONTRIBUTING.md`.
+- `docs/`: source of truth. Read `ROADMAP.md` ("Stariance MVP alignment") and `DECISIONS.md` first, then `ARCHITECTURE.md`, `MOTION.md` and `CONTRIBUTING.md` (repo root).
 
 ## Product model
 - Brand profile: personality (Aaker's five dimensions) → style → pack. The format (narrative structure) is chosen per video. Identity can change later: versioned, undoable, repositioning shown as a gradual plan.
